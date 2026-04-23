@@ -20,20 +20,38 @@ To use this Swarm tool, you will need to spend 5 minutes clicking through the Go
    - Choose **Desktop app**. Name it `aim-google-cli`.
    - Download the JSON file.
 
-## Step 2: Import Your Credentials
+## Step 2: Configure Headless Swarm Agent Mode
 
-Import your sovereign credentials into the CLI. The tool will securely encrypt and store them in your local machine's native keyring (or a flat file if operating in a headless environment):
+To allow autonomous agents (like those operating in headless `tmux` sessions) to securely access the API without interactive password prompts, configure the CLI to use a file-backed keyring and an environment variable.
+
+1. **Tell aim-google to use the headless file keyring:**
+   ```bash
+   aim-google auth keyring file
+   ```
+2. **Set your encryption password:** Add this to your `~/.bashrc` (or agent environment profile) so the Swarm can autonomously decrypt the OAuth token. (Replace with your actual chosen password):
+   ```bash
+   export AIM_GOOGLE_KEYRING_PASSWORD="your_secure_password"
+   ```
+
+## Step 3: Import Your Credentials
+
+Import your sovereign credentials into the CLI. The tool will securely encrypt and store them in the file backend:
 
 ```bash
 aim-google auth credentials /path/to/your/client_secret.json
 ```
 
-## Step 3: Authorize Your Account
+## Step 4: Authorize Your Account
 
 Once your sovereign credentials are imported, authorize your account:
 
 ```bash
 aim-google auth add you@gmail.com
+```
+
+If you are operating on a headless server without a web browser, use the remote flag:
+```bash
+aim-google auth add you@gmail.com --remote --step 1
 ```
 
 This will open a browser window for OAuth authorization. Google will warn you that the app is unverified (because you just created it and it is in Testing mode). Proceed through the warning. The secure refresh token will be intercepted by the CLI and stored securely.
