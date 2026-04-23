@@ -2,6 +2,19 @@
 
 The `aim-google` CLI is not just a human-friendly tool; it is explicitly engineered to serve as the highly resilient "Hands" of an autonomous A.I.M. Swarm agent.
 
+## The Bundled `.skill` File
+
+This repository comes pre-packaged with a native `aim-google.skill` file designed for the Gemini CLI framework. This `.skill` file acts as the "Instruction Manual" for an AI agent, explicitly teaching it how to utilize the Go binary, execute the `--agent` flag, and handle errors.
+
+To install this skill globally or locally so your agents can interface with Google Workspace natively:
+
+```bash
+gemini skills install agent-skill/aim-google.skill --scope workspace
+```
+*(Remember to execute `/skills reload` in any active agent chats to activate it).*
+
+---
+
 ## Token Efficiency: The `--agent` Flag
 
 LLM context windows are expensive and finite. When an A.I.M. agent asks for a list of emails or drive files, traditional CLIs format the JSON with beautiful indentation, whitespace, and verbose metadata (like `nextPageToken` and deeply nested envelope structures).
